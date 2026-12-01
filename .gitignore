@@ -22,7 +22,6 @@ projects_sdk/**
 # Analysis fixtures / checkpoints (generated)
 analysis/data/fixtures/
 analysis/checkpoints/
-analysis/sql/
 .omni/
 .claude/
 .github/
