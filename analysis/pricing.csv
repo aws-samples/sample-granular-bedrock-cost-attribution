@@ -1,0 +1,11 @@
+# pricing.csv — LIST-PRICE PLACEHOLDERS for the OFFLINE fixture path. Rates are
+# USD per 1,000 tokens, four token types per tier. frontier = Claude Sonnet 5,
+# efficient = Nova 2 Lite.
+#
+# !!! VERIFY these against the AWS Bedrock pricing page / a real CUR export. !!!
+# LIST-PRICE PLACEHOLDERS only; the calibration ratios (calibration/*.json) correct
+# a LIST estimate -> the actual invoice. Used by the offline fixtures and the
+# token->cost math in common.py.
+model_tier,input_per_1k,output_per_1k,cache_read_per_1k,cache_write_per_1k
+frontier,0.0030,0.0150,0.00030,0.00375
+efficient,0.00006,0.00024,0.000006,0.000015

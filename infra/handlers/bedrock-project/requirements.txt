@@ -1,0 +1,2 @@
+# Bundled into the Lambda by CDK: the runtime's built-in boto3 predates Bedrock Projects.
+boto3>=1.44.9

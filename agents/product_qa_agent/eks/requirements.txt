@@ -1,0 +1,6 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+PyJWT[crypto]>=2.8.0
+cryptography>=42
+boto3>=1.44.9  # Bedrock Projects (projectIdentifier)
+strands-agents==1.0.0

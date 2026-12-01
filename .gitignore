@@ -1,0 +1,35 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.python-version
+.DS_Store
+
+# uv
+uv.lock
+
+# Node / CDK
+**infra/node_modules/
+**infra/cdk.out/**
+**infra/**/*.js
+**infra/**/*.d.ts
+
+projects/**
+projects_sdk/**
+# Generated env (resolved ARNs/IDs; no secrets, passwords live in SSM)
+.env
+
+# Analysis fixtures / checkpoints (generated)
+analysis/data/fixtures/
+analysis/checkpoints/
+analysis/sql/
+.omni/
+.claude/
+.github/
+.cursor/
+.kiro/
+.agents/
+.omni/
+**/.cache/**
+.env.omni 
+

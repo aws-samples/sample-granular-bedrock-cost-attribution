@@ -1,0 +1,579 @@
+{
+ "_disclaimer": "PORTED/ILLUSTRATIVE calibration. The per-slice usage-type strings, list rates, and ratios are PLACEHOLDERS adapted from the source engine and were NOT derived from a real Claude Sonnet 5 / Nova 2 Lite CUR export. Used only by the LIVE path (seg_b2/seg_e). Regenerate from a real CUR before trusting any live dollar figure. Offline derives its own ratio from the fixture CUR.",
+ "generated_utc": "2026-09-30T18:28:18.578885+00:00",
+ "valid_from": "2026-09-29 usage (CUR billing_period 2026-09, execution 38b95a4b delivery)",
+ "source": {
+  "cur_execution_id": "38b95a4b-0bbf-38a6-8429-074aa6a631d0",
+  "cur_execution_created": "2026-09-30 05:44:45.207000+00:00",
+  "athena_query_id": "ffd97d74-e708-4ba3-8687-4029c7d0f66a",
+  "athena_sql": "SELECT CAST(date(line_item_usage_start_date) AS varchar) AS day, line_item_usage_type, COUNT(*) AS n, SUM(line_item_usage_amount) AS usage_amount, SUM(line_item_unblended_cost) AS cost FROM aim3311_cur2.aim3311_cur2_export WHERE billing_period = '2026-09' AND line_item_usage_account_id = '558228106740' AND line_item_product_code IN ('AmazonBedrock', 'AmazonBedrockService') AND (line_item_usage_type LIKE '%ClaudeSonnet5%' OR line_item_usage_type LIKE '%Nova2Lite%') GROUP BY 1, 2 ORDER BY 1, 2",
+  "row_count": 63,
+  "usage_days": [
+   "2026-09-28",
+   "2026-09-29"
+  ],
+  "filters": "demo account, Bedrock product codes, ClaudeSonnet5/Nova2Lite usage types; tags do not filter",
+  "note": "tokens = usage_amount x 1000; ratio = (cost / tokens) / routing-aware list rate; weighted_ratio = sum(cost) / sum(tokens x list rate) per tier"
+ },
+ "pricing_list_csv": "pricing_list.csv (routing-aware, us=base x1.10, global=base)",
+ "per_slice": [
+  {
+   "usage_type": "USW2-Nova2Lite-cache-read-input-token-count",
+   "tier": "efficient",
+   "token_type": "cache_read",
+   "routing": "us",
+   "tokens": 780532,
+   "cost": 0.0206060448,
+   "charged_rate_per_token": 2.64e-08,
+   "list_rate_per_token": 1.1e-07,
+   "ratio": 0.24,
+   "rows": 5
+  },
+  {
+   "usage_type": "USW2-Nova2Lite-cache-read-input-token-count-cross-region-global",
+   "tier": "efficient",
+   "token_type": "cache_read",
+   "routing": "global",
+   "tokens": 257490,
+   "cost": 0.00617976,
+   "charged_rate_per_token": 2.4e-08,
+   "list_rate_per_token": 1.0000000000000001e-07,
+   "ratio": 0.24,
+   "rows": 1
+  },
+  {
+   "usage_type": "USW2-Nova2Lite-cache-write-input-token-count",
+   "tier": "efficient",
+   "token_type": "cache_write",
+   "routing": "us",
+   "tokens": 19506,
+   "cost": 0.00643698,
+   "charged_rate_per_token": 3.3e-07,
+   "list_rate_per_token": 1.375e-06,
+   "ratio": 0.24000000000000002,
+   "rows": 3
+  },
+  {
+   "usage_type": "USW2-Nova2Lite-input-tokens",
+   "tier": "efficient",
+   "token_type": "input",
+   "routing": "us",
+   "tokens": 8317,
+   "cost": 0.002195688,
+   "charged_rate_per_token": 2.64e-07,
+   "list_rate_per_token": 1.1e-06,
+   "ratio": 0.23999999999999996,
+   "rows": 9
+  },
+  {
+   "usage_type": "USW2-Nova2Lite-input-tokens-cross-region-global",
+   "tier": "efficient",
+   "token_type": "input",
+   "routing": "global",
+   "tokens": 686,
+   "cost": 0.00016464,
+   "charged_rate_per_token": 2.4e-07,
+   "list_rate_per_token": 1e-06,
+   "ratio": 0.24,
+   "rows": 2
+  },
+  {
+   "usage_type": "USW2-Nova2Lite-output-tokens",
+   "tier": "efficient",
+   "token_type": "output",
+   "routing": "us",
+   "tokens": 1143,
+   "cost": 0.0015087599999999998,
+   "charged_rate_per_token": 1.3199999999999999e-06,
+   "list_rate_per_token": 5.5e-06,
+   "ratio": 0.24,
+   "rows": 9
+  },
+  {
+   "usage_type": "USW2-Nova2Lite-output-tokens-cross-region-global",
+   "tier": "efficient",
+   "token_type": "output",
+   "routing": "global",
+   "tokens": 361,
+   "cost": 0.0004332,
+   "charged_rate_per_token": 1.2e-06,
+   "list_rate_per_token": 5e-06,
+   "ratio": 0.23999999999999996,
+   "rows": 2
+  },
+  {
+   "usage_type": "USW2-ClaudeSonnet5-cache-read-input-token-count",
+   "tier": "frontier",
+   "token_type": "cache_read",
+   "routing": "us",
+   "tokens": 523042,
+   "cost": 0.0621373896,
+   "charged_rate_per_token": 1.188e-07,
+   "list_rate_per_token": 3.3e-07,
+   "ratio": 0.36,
+   "rows": 5
+  },
+  {
+   "usage_type": "USW2-ClaudeSonnet5-cache-read-input-token-count-cross-region-global",
+   "tier": "frontier",
+   "token_type": "cache_read",
+   "routing": "global",
+   "tokens": 165938,
+   "cost": 0.017921304,
+   "charged_rate_per_token": 1.0799999999999999e-07,
+   "list_rate_per_token": 3e-07,
+   "ratio": 0.36,
+   "rows": 1
+  },
+  {
+   "usage_type": "USW2-ClaudeSonnet5-cache-write-input-token-count",
+   "tier": "frontier",
+   "token_type": "cache_write",
+   "routing": "us",
+   "tokens": 24297,
+   "cost": 0.036081045,
+   "charged_rate_per_token": 1.485e-06,
+   "list_rate_per_token": 4.125e-06,
+   "ratio": 0.36,
+   "rows": 3
+  },
+  {
+   "usage_type": "USW2-ClaudeSonnet5-cache-write-input-token-count-cross-region-global",
+   "tier": "frontier",
+   "token_type": "cache_write",
+   "routing": "global",
+   "tokens": 5722,
+   "cost": 0.0077247,
+   "charged_rate_per_token": 1.35e-06,
+   "list_rate_per_token": 3.75e-06,
+   "ratio": 0.36,
+   "rows": 1
+  },
+  {
+   "usage_type": "USW2-ClaudeSonnet5-input-tokens",
+   "tier": "frontier",
+   "token_type": "input",
+   "routing": "us",
+   "tokens": 2851,
+   "cost": 0.0033869879999999996,
+   "charged_rate_per_token": 1.1879999999999999e-06,
+   "list_rate_per_token": 3.2999999999999997e-06,
+   "ratio": 0.36,
+   "rows": 9
+  },
+  {
+   "usage_type": "USW2-ClaudeSonnet5-input-tokens-cross-region-global",
+   "tier": "frontier",
+   "token_type": "input",
+   "routing": "global",
+   "tokens": 461,
+   "cost": 0.00049788,
+   "charged_rate_per_token": 1.08e-06,
+   "list_rate_per_token": 3e-06,
+   "ratio": 0.36,
+   "rows": 2
+  },
+  {
+   "usage_type": "USW2-ClaudeSonnet5-output-tokens",
+   "tier": "frontier",
+   "token_type": "output",
+   "routing": "us",
+   "tokens": 736,
+   "cost": 0.00437184,
+   "charged_rate_per_token": 5.94e-06,
+   "list_rate_per_token": 1.65e-05,
+   "ratio": 0.36,
+   "rows": 9
+  },
+  {
+   "usage_type": "USW2-ClaudeSonnet5-output-tokens-cross-region-global",
+   "tier": "frontier",
+   "token_type": "output",
+   "routing": "global",
+   "tokens": 228,
+   "cost": 0.0012312,
+   "charged_rate_per_token": 5.4e-06,
+   "list_rate_per_token": 1.5e-05,
+   "ratio": 0.36,
+   "rows": 2
+  }
+ ],
+ "per_tier": {
+  "frontier": {
+   "weighted_ratio": 0.36000000000000004,
+   "ratio_min": 0.36,
+   "ratio_max": 0.36,
+   "n_slices": 8
+  },
+  "efficient": {
+   "weighted_ratio": 0.24,
+   "ratio_min": 0.23999999999999996,
+   "ratio_max": 0.24000000000000002,
+   "n_slices": 7
+  }
+ },
+ "per_day": {
+  "2026-09-28": {
+   "row_count": 36,
+   "per_slice": [
+    {
+     "usage_type": "USW2-Nova2Lite-cache-read-input-token-count",
+     "tier": "efficient",
+     "token_type": "cache_read",
+     "routing": "us",
+     "tokens": 13784,
+     "cost": 0.0003638976,
+     "charged_rate_per_token": 2.64e-08,
+     "list_rate_per_token": 1.1e-07,
+     "ratio": 0.24,
+     "rows": 2
+    },
+    {
+     "usage_type": "USW2-Nova2Lite-cache-write-input-token-count",
+     "tier": "efficient",
+     "token_type": "cache_write",
+     "routing": "us",
+     "tokens": 13784,
+     "cost": 0.00454872,
+     "charged_rate_per_token": 3.3e-07,
+     "list_rate_per_token": 1.375e-06,
+     "ratio": 0.24000000000000002,
+     "rows": 2
+    },
+    {
+     "usage_type": "USW2-Nova2Lite-input-tokens",
+     "tier": "efficient",
+     "token_type": "input",
+     "routing": "us",
+     "tokens": 6292,
+     "cost": 0.0016610879999999998,
+     "charged_rate_per_token": 2.64e-07,
+     "list_rate_per_token": 1.1e-06,
+     "ratio": 0.23999999999999996,
+     "rows": 6
+    },
+    {
+     "usage_type": "USW2-Nova2Lite-input-tokens-cross-region-global",
+     "tier": "efficient",
+     "token_type": "input",
+     "routing": "global",
+     "tokens": 11,
+     "cost": 2.64e-06,
+     "charged_rate_per_token": 2.4000000000000003e-07,
+     "list_rate_per_token": 1e-06,
+     "ratio": 0.24000000000000005,
+     "rows": 1
+    },
+    {
+     "usage_type": "USW2-Nova2Lite-output-tokens",
+     "tier": "efficient",
+     "token_type": "output",
+     "routing": "us",
+     "tokens": 87,
+     "cost": 0.00011484,
+     "charged_rate_per_token": 1.32e-06,
+     "list_rate_per_token": 5.5e-06,
+     "ratio": 0.24000000000000002,
+     "rows": 6
+    },
+    {
+     "usage_type": "USW2-Nova2Lite-output-tokens-cross-region-global",
+     "tier": "efficient",
+     "token_type": "output",
+     "routing": "global",
+     "tokens": 9,
+     "cost": 1.08e-05,
+     "charged_rate_per_token": 1.2e-06,
+     "list_rate_per_token": 5e-06,
+     "ratio": 0.23999999999999996,
+     "rows": 1
+    },
+    {
+     "usage_type": "USW2-ClaudeSonnet5-cache-read-input-token-count",
+     "tier": "frontier",
+     "token_type": "cache_read",
+     "routing": "us",
+     "tokens": 13784,
+     "cost": 0.0016375392,
+     "charged_rate_per_token": 1.188e-07,
+     "list_rate_per_token": 3.3e-07,
+     "ratio": 0.36,
+     "rows": 2
+    },
+    {
+     "usage_type": "USW2-ClaudeSonnet5-cache-write-input-token-count",
+     "tier": "frontier",
+     "token_type": "cache_write",
+     "routing": "us",
+     "tokens": 18575,
+     "cost": 0.027583875,
+     "charged_rate_per_token": 1.485e-06,
+     "list_rate_per_token": 4.125e-06,
+     "ratio": 0.36,
+     "rows": 2
+    },
+    {
+     "usage_type": "USW2-ClaudeSonnet5-input-tokens",
+     "tier": "frontier",
+     "token_type": "input",
+     "routing": "us",
+     "tokens": 1501,
+     "cost": 0.001783188,
+     "charged_rate_per_token": 1.188e-06,
+     "list_rate_per_token": 3.2999999999999997e-06,
+     "ratio": 0.36000000000000004,
+     "rows": 6
+    },
+    {
+     "usage_type": "USW2-ClaudeSonnet5-input-tokens-cross-region-global",
+     "tier": "frontier",
+     "token_type": "input",
+     "routing": "global",
+     "tokens": 11,
+     "cost": 1.188e-05,
+     "charged_rate_per_token": 1.08e-06,
+     "list_rate_per_token": 3e-06,
+     "ratio": 0.36,
+     "rows": 1
+    },
+    {
+     "usage_type": "USW2-ClaudeSonnet5-output-tokens",
+     "tier": "frontier",
+     "token_type": "output",
+     "routing": "us",
+     "tokens": 71,
+     "cost": 0.00042174000000000004,
+     "charged_rate_per_token": 5.940000000000001e-06,
+     "list_rate_per_token": 1.65e-05,
+     "ratio": 0.36000000000000004,
+     "rows": 6
+    },
+    {
+     "usage_type": "USW2-ClaudeSonnet5-output-tokens-cross-region-global",
+     "tier": "frontier",
+     "token_type": "output",
+     "routing": "global",
+     "tokens": 5,
+     "cost": 2.7e-05,
+     "charged_rate_per_token": 5.4e-06,
+     "list_rate_per_token": 1.5e-05,
+     "ratio": 0.36,
+     "rows": 1
+    }
+   ],
+   "per_tier": {
+    "frontier": {
+     "weighted_ratio": 0.36,
+     "ratio_min": 0.36,
+     "ratio_max": 0.36000000000000004,
+     "n_slices": 6
+    },
+    "efficient": {
+     "weighted_ratio": 0.24,
+     "ratio_min": 0.23999999999999996,
+     "ratio_max": 0.24000000000000005,
+     "n_slices": 6
+    }
+   }
+  },
+  "2026-09-29": {
+   "row_count": 27,
+   "per_slice": [
+    {
+     "usage_type": "USW2-Nova2Lite-cache-read-input-token-count",
+     "tier": "efficient",
+     "token_type": "cache_read",
+     "routing": "us",
+     "tokens": 766748,
+     "cost": 0.0202421472,
+     "charged_rate_per_token": 2.64e-08,
+     "list_rate_per_token": 1.1e-07,
+     "ratio": 0.24,
+     "rows": 3
+    },
+    {
+     "usage_type": "USW2-Nova2Lite-cache-read-input-token-count-cross-region-global",
+     "tier": "efficient",
+     "token_type": "cache_read",
+     "routing": "global",
+     "tokens": 257490,
+     "cost": 0.00617976,
+     "charged_rate_per_token": 2.4e-08,
+     "list_rate_per_token": 1.0000000000000001e-07,
+     "ratio": 0.24,
+     "rows": 1
+    },
+    {
+     "usage_type": "USW2-Nova2Lite-cache-write-input-token-count",
+     "tier": "efficient",
+     "token_type": "cache_write",
+     "routing": "us",
+     "tokens": 5722,
+     "cost": 0.00188826,
+     "charged_rate_per_token": 3.2999999999999996e-07,
+     "list_rate_per_token": 1.375e-06,
+     "ratio": 0.24,
+     "rows": 1
+    },
+    {
+     "usage_type": "USW2-Nova2Lite-input-tokens",
+     "tier": "efficient",
+     "token_type": "input",
+     "routing": "us",
+     "tokens": 2025,
+     "cost": 0.0005346,
+     "charged_rate_per_token": 2.64e-07,
+     "list_rate_per_token": 1.1e-06,
+     "ratio": 0.23999999999999996,
+     "rows": 3
+    },
+    {
+     "usage_type": "USW2-Nova2Lite-input-tokens-cross-region-global",
+     "tier": "efficient",
+     "token_type": "input",
+     "routing": "global",
+     "tokens": 675,
+     "cost": 0.000162,
+     "charged_rate_per_token": 2.4000000000000003e-07,
+     "list_rate_per_token": 1e-06,
+     "ratio": 0.24000000000000005,
+     "rows": 1
+    },
+    {
+     "usage_type": "USW2-Nova2Lite-output-tokens",
+     "tier": "efficient",
+     "token_type": "output",
+     "routing": "us",
+     "tokens": 1056,
+     "cost": 0.0013939199999999999,
+     "charged_rate_per_token": 1.3199999999999999e-06,
+     "list_rate_per_token": 5.5e-06,
+     "ratio": 0.24,
+     "rows": 3
+    },
+    {
+     "usage_type": "USW2-Nova2Lite-output-tokens-cross-region-global",
+     "tier": "efficient",
+     "token_type": "output",
+     "routing": "global",
+     "tokens": 352,
+     "cost": 0.0004224,
+     "charged_rate_per_token": 1.2000000000000002e-06,
+     "list_rate_per_token": 5e-06,
+     "ratio": 0.24000000000000002,
+     "rows": 1
+    },
+    {
+     "usage_type": "USW2-ClaudeSonnet5-cache-read-input-token-count",
+     "tier": "frontier",
+     "token_type": "cache_read",
+     "routing": "us",
+     "tokens": 509258,
+     "cost": 0.0604998504,
+     "charged_rate_per_token": 1.188e-07,
+     "list_rate_per_token": 3.3e-07,
+     "ratio": 0.36,
+     "rows": 3
+    },
+    {
+     "usage_type": "USW2-ClaudeSonnet5-cache-read-input-token-count-cross-region-global",
+     "tier": "frontier",
+     "token_type": "cache_read",
+     "routing": "global",
+     "tokens": 165938,
+     "cost": 0.017921304,
+     "charged_rate_per_token": 1.0799999999999999e-07,
+     "list_rate_per_token": 3e-07,
+     "ratio": 0.36,
+     "rows": 1
+    },
+    {
+     "usage_type": "USW2-ClaudeSonnet5-cache-write-input-token-count",
+     "tier": "frontier",
+     "token_type": "cache_write",
+     "routing": "us",
+     "tokens": 5722,
+     "cost": 0.00849717,
+     "charged_rate_per_token": 1.485e-06,
+     "list_rate_per_token": 4.125e-06,
+     "ratio": 0.36,
+     "rows": 1
+    },
+    {
+     "usage_type": "USW2-ClaudeSonnet5-cache-write-input-token-count-cross-region-global",
+     "tier": "frontier",
+     "token_type": "cache_write",
+     "routing": "global",
+     "tokens": 5722,
+     "cost": 0.0077247,
+     "charged_rate_per_token": 1.35e-06,
+     "list_rate_per_token": 3.75e-06,
+     "ratio": 0.36,
+     "rows": 1
+    },
+    {
+     "usage_type": "USW2-ClaudeSonnet5-input-tokens",
+     "tier": "frontier",
+     "token_type": "input",
+     "routing": "us",
+     "tokens": 1350,
+     "cost": 0.0016037999999999998,
+     "charged_rate_per_token": 1.1879999999999999e-06,
+     "list_rate_per_token": 3.2999999999999997e-06,
+     "ratio": 0.36,
+     "rows": 3
+    },
+    {
+     "usage_type": "USW2-ClaudeSonnet5-input-tokens-cross-region-global",
+     "tier": "frontier",
+     "token_type": "input",
+     "routing": "global",
+     "tokens": 450,
+     "cost": 0.000486,
+     "charged_rate_per_token": 1.08e-06,
+     "list_rate_per_token": 3e-06,
+     "ratio": 0.36,
+     "rows": 1
+    },
+    {
+     "usage_type": "USW2-ClaudeSonnet5-output-tokens",
+     "tier": "frontier",
+     "token_type": "output",
+     "routing": "us",
+     "tokens": 665,
+     "cost": 0.0039501,
+     "charged_rate_per_token": 5.94e-06,
+     "list_rate_per_token": 1.65e-05,
+     "ratio": 0.36,
+     "rows": 3
+    },
+    {
+     "usage_type": "USW2-ClaudeSonnet5-output-tokens-cross-region-global",
+     "tier": "frontier",
+     "token_type": "output",
+     "routing": "global",
+     "tokens": 223,
+     "cost": 0.0012042,
+     "charged_rate_per_token": 5.400000000000001e-06,
+     "list_rate_per_token": 1.5e-05,
+     "ratio": 0.36000000000000004,
+     "rows": 1
+    }
+   ],
+   "per_tier": {
+    "frontier": {
+     "weighted_ratio": 0.36,
+     "ratio_min": 0.36,
+     "ratio_max": 0.36000000000000004,
+     "n_slices": 8
+    },
+    "efficient": {
+     "weighted_ratio": 0.24,
+     "ratio_min": 0.23999999999999996,
+     "ratio_max": 0.24000000000000005,
+     "n_slices": 7
+    }
+   }
+  }
+ }
+}

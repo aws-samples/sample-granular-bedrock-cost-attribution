@@ -1,0 +1,16 @@
+# pricing_list.csv — LIST-PRICE PLACEHOLDERS. Per-1,000,000-token rates (USD),
+# routing-aware. frontier = Claude Sonnet 5, efficient = Nova 2 Lite.
+#
+# !!! VERIFY these against the AWS Bedrock pricing page / a real CUR export. !!!
+# These are LIST-PRICE PLACEHOLDERS only. The calibration ratios (calibration/*.json)
+# are what correct a LIST estimate -> the actual invoice; the absolute LIST numbers
+# below are approximate and must be confirmed before any dollar figure is quoted.
+#
+# Convention: us (regional) routing = global x 1.10 (regional carries a ~10% premium;
+# equivalently global cross-region is ~9.09% cheaper, i.e. x 1/1.1).
+# Rates are per 1,000,000 tokens; four token types per tier per routing.
+model_tier,routing,input_per_1m,output_per_1m,cache_write_per_1m,cache_read_per_1m
+frontier,global,3.00,15.00,3.75,0.30
+frontier,us,3.30,16.50,4.125,0.33
+efficient,global,0.06,0.24,0.015,0.015
+efficient,us,0.066,0.264,0.0165,0.0165

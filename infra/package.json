@@ -1,0 +1,23 @@
+{
+  "name": "aim3311-infra",
+  "version": "0.1.0",
+  "bin": {
+    "aim3311": "bin/app.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "synth": "cdk synth",
+    "deploy": "cdk deploy --all"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "aws-cdk": "^2.1119.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.0"
+  },
+  "dependencies": {
+    "@aws-cdk/lambda-layer-kubectl-v36": "^2.0.1",
+    "aws-cdk-lib": "^2.274.0",
+    "constructs": "^10.3.0"
+  }
+}
